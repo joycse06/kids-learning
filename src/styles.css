@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Nunito:wght@500;700;900&display=swap');
+
+:root {
+  --ink: #093824;
+  --mint: #ccf5d8;
+  --leaf: #2b9348;
+  --sun: #ffd166;
+  --coral: #ff8a5b;
+  --card: #f6fff8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Nunito', sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, #fff4b5 0, transparent 42%),
+    radial-gradient(circle at bottom right, #b6efd3 0, transparent 38%),
+    linear-gradient(180deg, #f0fff5 0%, #e5f8ed 100%);
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Baloo 2', cursive;
+  margin-top: 0;
+}
+
+.app-shell {
+  width: min(920px, 96vw);
+  margin: 0 auto;
+  padding: 1rem 0 2rem;
+}
+
+.top-bar,
+.intro-card,
+.activity-card {
+  background: var(--card);
+  border: 3px solid #d4efdc;
+  border-radius: 22px;
+  box-shadow: 0 10px 30px rgba(43, 147, 72, 0.12);
+  padding: 1rem;
+}
+
+.top-bar {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.eyebrow {
+  margin: 0;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #3f7f57;
+}
+
+.score-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.score-badges span {
+  background: var(--sun);
+  border-radius: 999px;
+  font-weight: 800;
+  padding: 0.4rem 0.8rem;
+}
+
+.intro-card {
+  margin-top: 1rem;
+}
+
+.section-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin: 1rem 0;
+}
+
+.tab-button {
+  background: #ffffff;
+  border: 2px solid #d4efdc;
+  border-radius: 999px;
+  color: #2a6540;
+  cursor: pointer;
+  font-family: 'Baloo 2', cursive;
+  font-size: 1rem;
+  font-weight: 700;
+  min-height: 44px;
+}
+
+.tab-button.active {
+  background: var(--leaf);
+  border-color: var(--leaf);
+  color: #fff;
+}
+
+.activity-card {
+  min-height: 180px;
+}
+
+@media (max-width: 760px) {
+  .top-bar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .section-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
