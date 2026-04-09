@@ -1,12 +1,15 @@
-@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Nunito:wght@500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@600;700;800;900&display=swap');
 
 :root {
-  --ink: #093824;
-  --mint: #ccf5d8;
-  --leaf: #2b9348;
+  --ink: #082b1f;
+  --forest: #1f7a43;
+  --sprout: #9be6b4;
+  --card: #f6fff6;
+  --bubble: #ffffff;
   --sun: #ffd166;
-  --coral: #ff8a5b;
-  --card: #f6fff8;
+  --berry: #ff7f50;
+  --ocean: #5ab2ff;
+  --shadow: rgba(20, 83, 45, 0.15);
 }
 
 * {
@@ -19,102 +22,412 @@ body {
   font-family: 'Nunito', sans-serif;
   color: var(--ink);
   background:
-    radial-gradient(circle at top left, #fff4b5 0, transparent 42%),
-    radial-gradient(circle at bottom right, #b6efd3 0, transparent 38%),
-    linear-gradient(180deg, #f0fff5 0%, #e5f8ed 100%);
+    radial-gradient(circle at 8% 15%, #fff3c1 0, transparent 37%),
+    radial-gradient(circle at 88% 18%, #bee9ff 0, transparent 33%),
+    radial-gradient(circle at 90% 80%, #d4ffd8 0, transparent 36%),
+    linear-gradient(160deg, #f5fff5 0%, #e8f7ff 100%);
 }
 
 h1,
 h2,
 h3 {
+  margin: 0 0 0.45rem;
   font-family: 'Baloo 2', cursive;
-  margin-top: 0;
+  line-height: 1.1;
+}
+
+p {
+  margin: 0;
+  line-height: 1.45;
 }
 
 .app-shell {
-  width: min(920px, 96vw);
+  width: min(980px, 96vw);
   margin: 0 auto;
-  padding: 1rem 0 2rem;
+  padding: 1rem 0 3rem;
+  display: grid;
+  gap: 0.9rem;
 }
 
 .top-bar,
 .intro-card,
+.quest-board,
 .activity-card {
   background: var(--card);
-  border: 3px solid #d4efdc;
+  border: 3px solid #c8efd3;
   border-radius: 22px;
-  box-shadow: 0 10px 30px rgba(43, 147, 72, 0.12);
+  box-shadow: 0 8px 26px var(--shadow);
   padding: 1rem;
+  animation: rise-in 320ms ease-out both;
 }
 
 .top-bar {
-  align-items: center;
   display: flex;
   justify-content: space-between;
-  gap: 0.8rem;
+  align-items: center;
+  gap: 0.9rem;
 }
 
 .eyebrow {
-  margin: 0;
+  margin-bottom: 0.2rem;
+  font-size: 0.78rem;
   font-weight: 900;
-  letter-spacing: 0.08em;
   text-transform: uppercase;
+  letter-spacing: 0.08em;
   color: #3f7f57;
 }
 
 .score-badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  justify-content: flex-end;
+  gap: 0.45rem;
 }
 
 .score-badges span {
   background: var(--sun);
+  border: 2px solid #edb949;
   border-radius: 999px;
+  font-size: 0.88rem;
   font-weight: 800;
-  padding: 0.4rem 0.8rem;
+  padding: 0.35rem 0.68rem;
 }
 
-.intro-card {
-  margin-top: 1rem;
+.intro-card p {
+  max-width: 78ch;
 }
 
 .section-tabs {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.45rem;
-  margin: 1rem 0;
+  gap: 0.42rem;
 }
 
 .tab-button {
-  background: #ffffff;
-  border: 2px solid #d4efdc;
+  border: 2px solid #bde8cc;
   border-radius: 999px;
-  color: #2a6540;
+  min-height: 48px;
+  background: var(--bubble);
+  color: #27633f;
   cursor: pointer;
   font-family: 'Baloo 2', cursive;
-  font-size: 1rem;
+  font-size: 1.02rem;
   font-weight: 700;
-  min-height: 44px;
 }
 
 .tab-button.active {
-  background: var(--leaf);
-  border-color: var(--leaf);
-  color: #fff;
+  color: #ffffff;
+  background: var(--forest);
+  border-color: var(--forest);
+}
+
+.quest-board h2 {
+  margin-bottom: 0.55rem;
+}
+
+.quest-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.72rem;
+}
+
+.quest-card {
+  background: #ffffff;
+  border: 2px solid #d7efde;
+  border-radius: 16px;
+  padding: 0.75rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.quest-progress-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #336749;
+}
+
+.quest-progress-track {
+  width: 100%;
+  height: 10px;
+  background: #e8f7ee;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.quest-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffcf5c 0%, #ff914d 100%);
 }
 
 .activity-card {
-  min-height: 180px;
+  display: grid;
+  gap: 0.8rem;
 }
 
-@media (max-width: 760px) {
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pill-row span {
+  background: #eefbf2;
+  border: 2px solid #bde8cb;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  padding: 0.3rem 0.65rem;
+}
+
+.activity-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  max-width: 360px;
+}
+
+.activity-form label {
+  font-weight: 800;
+}
+
+.activity-form input {
+  min-height: 44px;
+  border-radius: 12px;
+  border: 2px solid #b6dbc3;
+  padding: 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.pill-button {
+  min-height: 44px;
+  border-radius: 999px;
+  border: 2px solid #1f7a43;
+  background: #2f9852;
+  color: white;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 0.4rem 0.9rem;
+  transition: transform 140ms ease, filter 140ms ease;
+}
+
+.pill-button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.pill-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  transform: none;
+}
+
+.pill-button.active {
+  background: #256f43;
+}
+
+.quiz-card {
+  background: #ffffff;
+  border: 2px solid #d8f0e0;
+  border-radius: 16px;
+  padding: 0.8rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.choice-grid.two-column {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.choice-button {
+  min-height: 46px;
+  border-radius: 12px;
+  border: 2px solid #bce4c9;
+  background: #f7fff9;
+  color: #1f5f3b;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.choice-button.correct {
+  background: #d6f8df;
+  border-color: #50b169;
+}
+
+.choice-button.incorrect {
+  background: #ffe0d5;
+  border-color: #df7f5b;
+}
+
+.feedback-text {
+  color: #1e5f3c;
+  font-weight: 700;
+}
+
+.mini-game-shell {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 2px solid #d7ebf6;
+  padding: 0.8rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.mini-game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.arcade-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.arcade-cell {
+  min-height: 66px;
+  border-radius: 12px;
+  border: 2px solid #d1e8f7;
+  background: #eef9ff;
+  color: #0b4d7c;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.arcade-cell.target {
+  background: linear-gradient(180deg, #ffd86a 0%, #ff9d55 100%);
+  border-color: #ff8a48;
+  color: #ffffff;
+  animation: pulse 620ms infinite;
+}
+
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.mission-card {
+  background: #fffdf5;
+  border-radius: 16px;
+  border: 2px solid #f4df9e;
+  padding: 0.75rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.scene-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.palette-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.color-chip {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+}
+
+.color-chip.selected {
+  border-color: #111827;
+  transform: scale(1.08);
+}
+
+.color-canvas-wrap {
+  border: 2px solid #d8ece2;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.color-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.reward-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  background: #174b31;
+  color: #ffffff;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  border: 2px solid #70c491;
+  box-shadow: 0 8px 18px rgba(10, 44, 27, 0.28);
+  font-weight: 800;
+  z-index: 20;
+}
+
+@keyframes rise-in {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 860px) {
+  .section-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .quest-grid,
+  .mission-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
   .top-bar {
     align-items: flex-start;
     flex-direction: column;
   }
 
+  .score-badges {
+    justify-content: flex-start;
+  }
+
   .section-tabs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .choice-grid {
+    grid-template-columns: 1fr;
   }
 }

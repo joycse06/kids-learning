@@ -1,9 +1,9 @@
 const SECTION_LABELS = {
-  math: 'Math',
+  math: 'Math x Game',
   english: 'English',
   science: 'Science',
   stem: 'STEM',
-  coloring: 'Coloring',
+  coloring: 'Color Lab',
 }
 
 function SectionTabs({ activeSection, onChange }) {

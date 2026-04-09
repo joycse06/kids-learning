@@ -1,4 +1,4 @@
-function TopBar({ eggs }) {
+function TopBar({ eggs, bestMathGameScore }) {
   const level = Math.floor(eggs / 25) + 1
 
   return (
@@ -10,6 +10,7 @@ function TopBar({ eggs }) {
       <div className="score-badges">
         <span>Eggs: {eggs}</span>
         <span>Level: {level}</span>
+        <span>Math Arcade Best: {bestMathGameScore}</span>
       </div>
     </header>
   )
